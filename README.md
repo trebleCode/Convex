@@ -4,6 +4,16 @@
 
 Convex is an MIT-licensed, 100% local-first media player and non-destructive audio/video studio. It runs directly from disk in **Google Chrome** (primary) or **Microsoft Edge** (secondary) over `file://`—with **zero installation, zero servers, zero accounts, zero telemetry, and zero runtime dependencies**.
 
+## Table of Contents
+
+- [Highlights](#highlights)
+- [Screenshots](#screenshots)
+- [Quick Start](#quick-start)
+  - [Player Keyboard Shortcuts](#player-keyboard-shortcuts)
+- [Embed Just the Player](#embed-just-the-player)
+- [Repository Structure](#repository-structure)
+- [Browser Support & License](#browser-support--license)
+
 ---
 
 ## Highlights
