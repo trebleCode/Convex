@@ -44,14 +44,40 @@ Convex is an MIT-licensed, 100% local-first media player and non-destructive aud
 <table>
   <tr>
     <td width="55%">
-      <img src="docs/screenshots/convex-studio.png" alt="Convex Studio" width="100%" />
+      <img src="docs/screenshots/convex-studio.png" alt="Convex Studio — Timeline and Effects" width="100%" />
     </td>
     <td width="45%" valign="top">
+      <strong>Timeline, Dual Video+Audio Tracks &amp; Effects</strong>
       <ul>
-        <li><strong>Safe, non-destructive editing:</strong> Trim, split, and arrange video and audio clips on the timeline—your original files are never modified.</li>
-        <li><strong>Visual effects &amp; live preview:</strong> Scrub frame by frame, adjust brightness, contrast, or framing, and animate changes over time.</li>
-        <li><strong>Built-in audio mixing:</strong> Switch to the <em>Audio Mixer</em> tab to balance track volume, pan, and live loudness levels.</li>
-        <li><strong>Save &amp; export:</strong> Projects and undo history stay saved locally, and you can export finished audio/video files or portable <code>.convex.zip</code> backups.</li>
+        <li><strong>Visual tracks &amp; accurate waveforms:</strong> Video clips display both a frame filmstrip and their audio waveform (<code>V+A</code>), while audio tracks show detailed waveforms (<code>AUD</code>).</li>
+        <li><strong>Safe, non-destructive editing:</strong> Split clips at the playhead, add markers, lock/mute/solo tracks, and undo/redo safely—your original files are never modified.</li>
+        <li><strong>Live effects &amp; keyframes:</strong> Apply adjustments like <em>Brightness &amp; Contrast</em> or <em>Transform &amp; Opacity</em>, preview changes in real time, and animate parameters with keyframes.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="55%">
+      <img src="docs/screenshots/convex-studio-mixer.png" alt="Convex Studio — Audio Mixer" width="100%" />
+    </td>
+    <td width="45%" valign="top">
+      <strong>Audio Mixer &amp; Level Metering</strong>
+      <ul>
+        <li><strong>Track faders &amp; pan:</strong> Balance volume and left/right pan for every audio track independently.</li>
+        <li><strong>Bus A &amp; Master output:</strong> Route tracks to Bus A and shape your final mix with a dedicated Master fader.</li>
+        <li><strong>Live loudness meters:</strong> Monitor Peak, RMS, and LUFS readouts right inside the Studio inspector.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="55%">
+      <img src="docs/screenshots/convex-studio-export.png" alt="Convex Studio — Export and Preflight" width="100%" />
+    </td>
+    <td width="45%" valign="top">
+      <strong>Offline Export &amp; Portable Backups</strong>
+      <ul>
+        <li><strong>Automatic preflight check:</strong> Verifies all media sources, effects, and encoders before rendering starts.</li>
+        <li><strong>Export finished files locally:</strong> Render lossless WAV audio or WebM/MP4 video directly in your browser with zero uploads.</li>
+        <li><strong>Portable project archives:</strong> Save or share your entire project—including media and edits—as a single <code>.convex.zip</code> file.</li>
       </ul>
     </td>
   </tr>
