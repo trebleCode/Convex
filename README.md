@@ -6,6 +6,22 @@ Convex is a free, MIT-licensed, 100% local-first media player and non-destructiv
 
 ---
 
+## Screenshots
+
+### Convex Player
+![Convex Player](docs/screenshots/convex-player.png)
+
+### Shared Media Library & 10-Stage Capability Registry
+![Convex Media Library](docs/screenshots/convex-library.png)
+
+### Convex Studio
+![Convex Studio](docs/screenshots/convex-studio.png)
+
+### Settings
+![Convex Settings](docs/screenshots/convex-settings.png)
+
+---
+
 ## Try It Out in 2 Minutes (Step-by-Step)
 
 ### Step 1: Download or Clone
