@@ -23,99 +23,51 @@ Convex is an MIT-licensed, 100% local-first media player and non-destructive aud
 
 ### Convex Player — Watch & Listen
 
-<table>
-  <tr>
-    <td width="55%">
-      <img src="docs/screenshots/convex-player.png" alt="Convex Player" width="100%" />
-    </td>
-    <td width="45%" valign="top">
-      <ul>
-        <li><strong>Play local files instantly:</strong> Drag and drop any video or audio file from your computer—no uploading or waiting.</li>
-        <li><strong>Distraction-free viewing:</strong> Buttons fade out after 10 seconds while you watch, leaving the progress bar visible.</li>
-        <li><strong>Full playback control:</strong> Build a queue, loop tracks, change speed (<code>1×</code>), and use simple keyboard shortcuts.</li>
-        <li><strong>Player-only mode:</strong> Open <code>player.html</code> anytime for a lightweight player without editing tools.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+![Convex Player](docs/screenshots/convex-player.png)
+
+- **Play local files instantly:** Drag and drop any video or audio file from your computer—no uploading or waiting.
+- **Distraction-free viewing:** Buttons fade out after 10 seconds while you watch, leaving the progress bar visible.
+- **Full playback control:** Build a queue, loop tracks, change speed (`1×`), and use simple keyboard shortcuts.
+- **Player-only mode:** Open `player.html` anytime for a lightweight player without editing tools.
 
 ### Convex Studio — Edit & Export
 
-<table>
-  <tr>
-    <td width="55%">
-      <img src="docs/screenshots/convex-studio.png" alt="Convex Studio — Timeline and Effects" width="100%" />
-    </td>
-    <td width="45%" valign="top">
-      <strong>Timeline, Dual Video+Audio Tracks &amp; Effects</strong>
-      <ul>
-        <li><strong>Visual tracks &amp; accurate waveforms:</strong> Video clips display both a frame filmstrip and their audio waveform (<code>V+A</code>), while audio tracks show detailed waveforms (<code>AUD</code>).</li>
-        <li><strong>Safe, non-destructive editing:</strong> Split clips at the playhead, add markers, lock/mute/solo tracks, and undo/redo safely—your original files are never modified.</li>
-        <li><strong>Live effects &amp; keyframes:</strong> Apply adjustments like <em>Brightness &amp; Contrast</em> or <em>Transform &amp; Opacity</em>, preview changes in real time, and animate parameters with keyframes.</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="55%">
-      <img src="docs/screenshots/convex-studio-mixer.png" alt="Convex Studio — Audio Mixer" width="100%" />
-    </td>
-    <td width="45%" valign="top">
-      <strong>Audio Mixer &amp; Level Metering</strong>
-      <ul>
-        <li><strong>Track faders &amp; pan:</strong> Balance volume and left/right pan for every audio track independently.</li>
-        <li><strong>Bus A &amp; Master output:</strong> Route tracks to Bus A and shape your final mix with a dedicated Master fader.</li>
-        <li><strong>Live loudness meters:</strong> Monitor Peak, RMS, and LUFS readouts right inside the Studio inspector.</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="55%">
-      <img src="docs/screenshots/convex-studio-export.png" alt="Convex Studio — Export and Preflight" width="100%" />
-    </td>
-    <td width="45%" valign="top">
-      <strong>Offline Export &amp; Portable Backups</strong>
-      <ul>
-        <li><strong>Automatic preflight check:</strong> Verifies all media sources, effects, and encoders before rendering starts.</li>
-        <li><strong>Export finished files locally:</strong> Render lossless WAV audio or WebM/MP4 video directly in your browser with zero uploads.</li>
-        <li><strong>Portable project archives:</strong> Save or share your entire project—including media and edits—as a single <code>.convex.zip</code> file.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+#### Timeline, Dual Video+Audio Tracks & Effects
+![Convex Studio — Timeline and Effects](docs/screenshots/convex-studio.png)
+
+- **Visual tracks & accurate waveforms:** Video clips display both a frame filmstrip and their audio waveform (`V+A`), while audio tracks show detailed waveforms (`AUD`).
+- **Safe, non-destructive editing:** Split clips at the playhead, add markers, lock/mute/solo tracks, and undo/redo safely—your original files are never modified.
+- **Live effects & keyframes:** Apply adjustments like *Brightness & Contrast* or *Transform & Opacity*, preview changes in real time, and animate parameters with keyframes.
+
+#### Audio Mixer & Level Metering
+![Convex Studio — Audio Mixer](docs/screenshots/convex-studio-mixer.png)
+
+- **Track faders & pan:** Balance volume and left/right pan for every audio track independently.
+- **Bus A & Master output:** Route tracks to Bus A and shape your final mix with a dedicated Master fader.
+- **Live loudness meters:** Monitor Peak, RMS, and LUFS readouts right inside the Studio inspector.
+
+#### Offline Export & Portable Backups
+![Convex Studio — Export and Preflight](docs/screenshots/convex-studio-export.png)
+
+- **Automatic preflight check:** Verifies all media sources, effects, and encoders before rendering starts.
+- **Export finished files locally:** Render lossless WAV audio or WebM/MP4 video directly in your browser with zero uploads.
+- **Portable project archives:** Save or share your entire project—including media and edits—as a single `.convex.zip` file.
 
 ### Shared Media Library — Organize & Check Formats
 
-<table>
-  <tr>
-    <td width="55%">
-      <img src="docs/screenshots/convex-library.png" alt="Shared Media Library" width="100%" />
-    </td>
-    <td width="45%" valign="top">
-      <ul>
-        <li><strong>Stay organized:</strong> Import files or folders, switch between grid and list views, mark favorites, and build playlists.</li>
-        <li><strong>Instant format check:</strong> Click any file to open the Inspector on the right and see at a glance what your browser can play, edit, and export.</li>
-        <li><strong>One-click handoff:</strong> Jump straight into playback with <em>Play in Player</em> or pull clips into Studio.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+![Shared Media Library](docs/screenshots/convex-library.png)
+
+- **Stay organized:** Import files or folders, switch between grid and list views, mark favorites, and build playlists.
+- **Instant format check:** Click any file to open the Inspector on the right and see at a glance what your browser can play, edit, and export.
+- **One-click handoff:** Jump straight into playback with *Play in Player* or pull clips into Studio.
 
 ### Settings & Privacy
 
-<table>
-  <tr>
-    <td width="55%">
-      <img src="docs/screenshots/convex-settings.png" alt="Convex Settings" width="100%" />
-    </td>
-    <td width="45%" valign="top">
-      <ul>
-        <li><strong>Customize your workspace:</strong> Adjust playback behavior, keyboard shortcuts, accessibility options, and even hide Studio for a clean Player-only view.</li>
-        <li><strong>100% offline &amp; private:</strong> No accounts, no internet connection required, and nothing ever leaves your computer.</li>
-        <li><strong>Optional local processing:</strong> Extra local processing stays off by default and requires zero downloads.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+![Convex Settings](docs/screenshots/convex-settings.png)
+
+- **Customize your workspace:** Adjust playback behavior, keyboard shortcuts, accessibility options, and even hide Studio for a clean Player-only view.
+- **100% offline & private:** No accounts, no internet connection required, and nothing ever leaves your computer.
+- **Optional local processing:** Extra local processing stays off by default and requires zero downloads.
 
 ---
 
