@@ -68,7 +68,7 @@
       var url = previewSession.registerUrl(URL.createObjectURL(file));
       var el = document.createElement(src.kind === 'audio' ? 'audio' : 'video');
       el.preload = 'auto';
-      el.muted = true; // audio goes through Web Audio Mixer when connected, or stays clean
+      el.muted = src.kind !== 'audio'; // audio elements route through Web Audio Mixer
       el.src = url;
       var entry = { el: el, url: url };
       mediaPool.set(src.id, entry);
@@ -356,11 +356,37 @@
         ui.playheadMs = graph.durationMs;
         stopPreview();
       } else {
+        syncAudioPlayback(proj);
         renderPreviewFrame();
         updatePlayheadElements();
         updateMixerMeters(proj);
         ui.rafId = requestAnimationFrame(stepLoop);
       }
+    }
+
+    function syncAudioPlayback(proj) {
+      if (!proj || !ui.playing) return;
+      proj.tracks.forEach(function (trk) {
+        if (trk.kind !== 'audio') return;
+        for (var i = 0; i < trk.clips.length; i++) {
+          var c = trk.clips[i];
+          var srcObj = proj.sources.find(function (s) { return s.id === c.sourceId; });
+          var media = ensureMediaForSource(srcObj);
+          if (!media) continue;
+          if (ui.playheadMs >= c.startMs && ui.playheadMs < c.startMs + c.durationMs) {
+            mixer.connectMediaElement(media.el, trk.id);
+            var targetSec = ((c.inMs || 0) + (ui.playheadMs - c.startMs)) / 1000;
+            if (Math.abs(media.el.currentTime - targetSec) > 0.25) {
+              try { media.el.currentTime = targetSec; } catch (_) {}
+            }
+            if (media.el.paused) {
+              media.el.play().catch(function () {});
+            }
+          } else if (!media.el.paused) {
+            try { media.el.pause(); } catch (_) {}
+          }
+        }
+      });
     }
 
     function startPreview() {
@@ -369,9 +395,12 @@
       ui.lastTickTime = 0;
       mixer.resume();
       var proj = PM.getState().activeProject;
-      if (proj) mixer.applyGraph(PG.compileProjectGraph(proj));
+      if (proj) {
+        mixer.applyGraph(PG.compileProjectGraph(proj));
+        syncAudioPlayback(proj);
+      }
       ui.rafId = requestAnimationFrame(stepLoop);
-      renderPreviewBar(proj);
+      updatePreviewBar(proj);
     }
 
     function stopPreview() {
