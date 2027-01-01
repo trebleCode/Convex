@@ -45,11 +45,13 @@ Convex is an MIT-licensed, 100% local-first media player and non-destructive aud
 
 ## Quick Start
 
-1. **Get Convex:** Download `convex-0.1.0.zip` from Releases (or clone this repository) and extract it.
-2. **Launch:** Double-click **`index.html`** to open the full environment in Chrome or Edge.
-   - *Need only the lightweight player?* Open **`player.html`** instead.
-3. **Load Media:** Click **Open** (or drag and drop a file onto the window). A 10-second 720p H.264/AAC test clip is included at `samples/convex-sample.mp4`.
-4. **Edit Non-Destructively:** Switch to **Studio** in the top navigation bar to edit clips on the timeline, apply effects, mix audio, save to IndexedDB, or export to WAV/WebM/`.convex.zip`.
+No installation, command line, or account required:
+
+1. **Download & Unzip:** Download **`convex-0.1.0.zip`** (or click **Code → Download ZIP** on GitHub) and extract the folder anywhere on your computer.
+2. **Open Convex:** Open the extracted folder and double-click **`index.html`**. It launches directly in **Google Chrome** or **Microsoft Edge**.
+   - *Just want a simple media player?* Double-click **`player.html`** instead.
+3. **Play Something:** Drag and drop any video or audio file onto the window, or click **Open** to browse your computer (a sample video is included in the `samples` folder).
+4. **Edit Safely (Optional):** Click **Studio** at the top to trim clips, adjust audio, add effects, and export a new copy. Your original files are never modified.
 
 ### Player Keyboard Shortcuts
 
@@ -60,6 +62,39 @@ Convex is an MIT-licensed, 100% local-first media player and non-destructive aud
 | `↑` / `↓` | Volume up / down |
 | `M` | Mute / Unmute |
 | `F` | Fullscreen |
+
+---
+
+## Embed Just the Player
+
+Convex Player can be embedded in any static web page without loading Studio, Media Library, or IndexedDB (see [`player.html`](player.html) for the full standalone page):
+
+```html
+<!-- 1. Player styles -->
+<link rel="stylesheet" href="src/styles/tokens.css">
+<link rel="stylesheet" href="src/styles/player.css">
+
+<!-- 2. Mount container -->
+<div id="my-player" style="width: 100%; height: 480px;"></div>
+
+<!-- 3. Player-only scripts (zero Shell, Studio, or IndexedDB) -->
+<script defer src="src/core/namespace.js"></script>
+<script defer src="src/core/strings.js"></script>
+<script defer src="src/core/events.js"></script>
+<script defer src="src/player/player-core.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    window.Convex.Player.mount(document.getElementById('my-player'), {
+      autoHideEnabled: true,
+      autoHideSeconds: 10,
+      allowLocalOpen: true,
+      sources: [
+        { title: 'Sample Video', src: 'samples/convex-sample.mp4', type: 'video/mp4', kind: 'video' }
+      ]
+    });
+  });
+</script>
+```
 
 ---
 
