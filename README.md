@@ -47,7 +47,7 @@ Convex is an MIT-licensed, 100% local-first media player and non-destructive aud
 
 No installation, command line, or account required:
 
-1. **Download & Unzip:** Download **`convex-0.1.0.zip`** (or click **Code → Download ZIP** on GitHub) and extract the folder anywhere on your computer.
+1. **Download & Unzip:** [**Download Convex (`convex-0.1.0.zip`)**](https://github.com/trebleCode/Convex/raw/main/convex-0.1.0.zip) (or download the [repository ZIP](https://github.com/trebleCode/Convex/archive/refs/heads/main.zip) from [trebleCode/Convex](https://github.com/trebleCode/Convex)) and extract the folder anywhere on your computer.
 2. **Open Convex:** Open the extracted folder and double-click **`index.html`**. It launches directly in **Google Chrome** or **Microsoft Edge**.
    - *Just want a simple media player?* Double-click **`player.html`** instead.
 3. **Play Something:** Drag and drop any video or audio file onto the window, or click **Open** to browse your computer (a sample video is included in the `samples` folder).
