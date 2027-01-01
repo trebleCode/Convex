@@ -32,12 +32,17 @@ Convex is an MIT-licensed, 100% local-first media player and non-destructive aud
 
 ### Convex Studio — Edit & Export
 
-#### Timeline, Dual Video+Audio Tracks & Effects
-![Convex Studio — Timeline and Effects](docs/screenshots/convex-studio.png)
+#### Timeline & Dual Video+Audio Tracks
+![Convex Studio — Timeline and Dual Video+Audio Tracks](docs/screenshots/convex-studio.png)
 
 - **Visual tracks & accurate waveforms:** Video clips display both a frame filmstrip and their audio waveform (`V+A`), while audio tracks show detailed waveforms (`AUD`).
 - **Safe, non-destructive editing:** Split clips at the playhead, add markers, lock/mute/solo tracks, and undo/redo safely—your original files are never modified.
-- **Live effects & keyframes:** Apply adjustments like *Brightness & Contrast* or *Transform & Opacity*, preview changes in real time, and animate parameters with keyframes.
+
+#### Built-in Effects & Keyframes
+![Convex Studio — Built-in Effects and Keyframes](docs/screenshots/convex-studio-effects.png)
+
+- **Categorized built-in effects:** Add effects from *Color & Tone* (Brightness, Contrast, Gamma, Saturation), *Transform & Crop* (Opacity, Scale, Position, Rotation), *Audio Dynamics & EQ* (Low-Pass, High-Pass, Resonance), and *Advanced Processing* (LUFS Normalization).
+- **Live preview & keyframes:** Adjust sliders with instant preview feedback and animate any parameter over time using `+ Keyframe`.
 
 #### Audio Mixer & Level Metering
 ![Convex Studio — Audio Mixer](docs/screenshots/convex-studio-mixer.png)
