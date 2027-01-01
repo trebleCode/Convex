@@ -1,0 +1,16 @@
+{
+  "product": "Convex",
+  "tagline": "One Environment. Every Capability.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "runtimeDependencies": 0,
+  "networkRequired": false,
+  "browserTargets": {
+    "primary": "Chrome (Chromium)",
+    "secondary": "Microsoft Edge"
+  },
+  "entryPoints": {
+    "fullEnvironment": "index.html",
+    "embeddablePlayer": "player.html"
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convex Player — Standalone Embeddable Player</title>
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/player.css">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--cx-bg);
+    }
+    #standalone-player {
+      height: 100vh;
+      width: 100vw;
+    }
+  </style>
+  <!-- Embeddable Player bundle ONLY: zero Shell, zero Studio, zero IndexedDB scripts (DEC-025) -->
+  <script defer src="src/core/namespace.js"></script>
+  <script defer src="src/core/strings.js"></script>
+  <script defer src="src/core/events.js"></script>
+  <script defer src="src/player/player-core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var mountEl = document.getElementById('standalone-player');
+      window.CONVEX_STANDALONE_PLAYER = window.Convex.Player.mount(mountEl, {
+        autoHideEnabled: true,
+        autoHideSeconds: 10,
+        allowLocalOpen: true
+        // Static resource example for embedded deployments:
+        // sources: [{ title: 'Intro Video', src: 'media/intro.mp4', type: 'video/mp4', kind: 'video' }]
+      });
+    });
+  </script>
+</head>
+<body>
+  <div id="standalone-player"></div>
+  <noscript>Convex Player requires JavaScript enabled.</noscript>
+</body>
+</html>

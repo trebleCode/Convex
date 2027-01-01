@@ -1,0 +1,16 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2027-01-01T12:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "Convex",
+      "version": "0.1.0",
+      "licenses": [{ "license": { "id": "MIT" } }],
+      "description": "Zero-dependency local-first media player and non-destructive studio."
+    }
+  },
+  "components": []
+}

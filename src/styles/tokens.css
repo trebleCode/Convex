@@ -1,0 +1,280 @@
+/* Convex Design Tokens — Dark charcoal/graphite/blue-black, electric cyan accent, silver neutral.
+ * STRICT PALETTE: No purple. No yellow in editing UI. No excessive glow/bloom/chrome.
+ * Target: WCAG 2.2 AA contrast.
+ */
+
+:root {
+  /* Surfaces */
+  --cx-bg: #0b0f14;
+  --cx-surface: #121820;
+  --cx-surface-alt: #161e29;
+  --cx-surface-raised: #1c2633;
+  --cx-overlay: rgba(11, 15, 20, 0.86);
+
+  /* Borders & Dividers */
+  --cx-border: #263242;
+  --cx-border-strong: #37475d;
+
+  /* Text / Silver Neutral */
+  --cx-text: #e6ecf2;
+  --cx-text-secondary: #b4c0cf;
+  --cx-text-muted: #8b99ab;
+
+  /* Electric Cyan / Blue Accent */
+  --cx-accent: #22b8f5;
+  --cx-accent-hover: #47c6f8;
+  --cx-accent-pressed: #129bd6;
+  --cx-accent-soft: rgba(34, 184, 245, 0.14);
+  --cx-accent-contrast: #06131c;
+
+  /* Semantic Status (no purple, no yellow) */
+  --cx-success: #2cc48e;
+  --cx-success-soft: rgba(44, 196, 142, 0.14);
+  --cx-caution: #e07b42;
+  --cx-caution-soft: rgba(224, 123, 66, 0.15);
+  --cx-danger: #e25a66;
+  --cx-danger-soft: rgba(226, 90, 102, 0.15);
+
+  /* Focus */
+  --cx-focus: #5ed3ff;
+  --cx-focus-offset: 2px;
+
+  /* Typography */
+  --cx-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --cx-font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+
+  /* Radii & Spacing */
+  --cx-radius-sm: 4px;
+  --cx-radius-md: 8px;
+  --cx-radius-lg: 12px;
+  --cx-radius-pill: 999px;
+
+  /* Transitions */
+  --cx-transition-fast: 140ms ease;
+  --cx-transition-fade: 260ms ease;
+
+  /* Sizing */
+  --cx-header-h: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cx-transition-fast: 0ms linear;
+    --cx-transition-fade: 0ms linear;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cx-bg);
+  color: var(--cx-text);
+  font-family: var(--cx-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cx-focus);
+  outline-offset: var(--cx-focus-offset);
+}
+
+.cx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cx-hidden {
+  display: none !important;
+}
+
+/* Shared Buttons & Form Controls */
+.cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: var(--cx-radius-md);
+  border: 1px solid var(--cx-border);
+  background: var(--cx-surface-raised);
+  color: var(--cx-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--cx-transition-fast), border-color var(--cx-transition-fast), color var(--cx-transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.cx-btn:hover:not(:disabled) {
+  border-color: var(--cx-border-strong);
+  background: #233041;
+}
+
+.cx-btn:active:not(:disabled) {
+  background: #182230;
+}
+
+.cx-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cx-btn-primary {
+  background: var(--cx-accent);
+  border-color: var(--cx-accent);
+  color: var(--cx-accent-contrast);
+  font-weight: 600;
+}
+
+.cx-btn-primary:hover:not(:disabled) {
+  background: var(--cx-accent-hover);
+  border-color: var(--cx-accent-hover);
+}
+
+.cx-btn-primary:active:not(:disabled) {
+  background: var(--cx-accent-pressed);
+}
+
+.cx-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--cx-text-secondary);
+}
+
+.cx-btn-ghost:hover:not(:disabled) {
+  background: var(--cx-surface-raised);
+  color: var(--cx-text);
+}
+
+.cx-btn-icon {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px;
+}
+
+.cx-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.cx-file-label {
+  position: relative;
+  overflow: hidden;
+}
+
+.cx-file-label input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--cx-radius-sm);
+  border: 1px solid var(--cx-border);
+  background: var(--cx-surface-alt);
+  color: var(--cx-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cx-badge-accent {
+  border-color: var(--cx-accent);
+  color: var(--cx-accent);
+  background: var(--cx-accent-soft);
+}
+
+.cx-badge-success {
+  border-color: var(--cx-success);
+  color: var(--cx-success);
+  background: var(--cx-success-soft);
+}
+
+.cx-badge-caution {
+  border-color: var(--cx-caution);
+  color: var(--cx-caution);
+  background: var(--cx-caution-soft);
+}
+
+.cx-badge-danger {
+  border-color: var(--cx-danger);
+  color: var(--cx-danger);
+  background: var(--cx-danger-soft);
+}
+
+.cx-select, .cx-input {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--cx-radius-md);
+  border: 1px solid var(--cx-border);
+  background: var(--cx-surface-alt);
+  color: var(--cx-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.cx-select:hover, .cx-input:hover {
+  border-color: var(--cx-border-strong);
+}
+
+/* Range sliders */
+.cx-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 20px;
+}
+
+.cx-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--cx-radius-pill);
+  background: var(--cx-border-strong);
+}
+
+.cx-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--cx-accent);
+  border: 2px solid var(--cx-bg);
+}
+
+.cx-range:hover::-webkit-slider-thumb {
+  background: var(--cx-accent-hover);
+}
