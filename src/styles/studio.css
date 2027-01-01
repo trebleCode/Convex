@@ -305,7 +305,15 @@
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   align-items: stretch;
-  min-height: 48px;
+  min-height: 60px;
+}
+
+.cxd-track[data-kind="video"] {
+  min-height: 76px;
+}
+
+.cxd-track[data-kind="audio"] {
+  min-height: 60px;
 }
 
 .cxd-track-head {
@@ -370,10 +378,8 @@
   top: 4px;
   bottom: 4px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 0 8px;
+  flex-direction: column;
+  padding: 0;
   border-radius: var(--cx-radius-sm);
   border: 1px solid var(--cx-border-strong);
   background: var(--cx-surface-raised);
@@ -382,11 +388,81 @@
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
+  text-align: left;
 }
 
 .cxd-clip[aria-selected="true"] {
   border-color: var(--cx-accent);
-  background: var(--cx-accent-soft);
+  box-shadow: 0 0 0 1px var(--cx-accent);
+}
+
+.cxd-clip-video-band {
+  position: relative;
+  flex: 1 1 62%;
+  min-height: 36px;
+  width: 100%;
+  overflow: hidden;
+  background: #101722;
+}
+
+.cxd-clip-audio-band {
+  position: relative;
+  flex: 0 0 24px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0a1018;
+  overflow: hidden;
+}
+
+.cxd-clip-audio {
+  background: #0c141e;
+}
+
+.cxd-clip-filmstrip,
+.cxd-clip-waveform {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.cxd-clip-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 7px;
+  width: 100%;
+  box-sizing: border-box;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.cxd-clip-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.cxd-clip-meta {
+  font-family: var(--cx-font-mono);
+  font-size: 10px;
+  color: var(--cx-text-secondary);
+  flex-shrink: 0;
+}
+
+.cxd-clip-no-audio {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-family: var(--cx-font-mono);
+  color: var(--cx-text-muted);
 }
 
 /* SCR-09 Audio Mixer */

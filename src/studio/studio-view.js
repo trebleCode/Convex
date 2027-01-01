@@ -32,6 +32,8 @@
     };
 
     var mediaPool = new Map(); // sourceId -> { el, url }
+    var waveformCache = new Map(); // fingerprint -> { status, peaks, durationMs }
+    var filmstripCache = new Map(); // fingerprint -> { status, frames, durationMs }
     var bannerArea = h('div');
     var topBar = h('div', { className: 'cxd-topbar' });
     var binBody = h('div', { className: 'cxd-pane-body' });
@@ -71,6 +73,190 @@
       var entry = { el: el, url: url };
       mediaPool.set(src.id, entry);
       return entry;
+    }
+
+    function getSourceFile(srcObj) {
+      if (!srcObj || !C.LibraryStore) return null;
+      var rec = C.LibraryStore.getSnapshot().records.find(function (r) { return r.fingerprint === srcObj.fingerprint; });
+      return rec ? C.LibraryStore.getSessionFile(rec.id) : null;
+    }
+
+    function requestWaveform(srcObj) {
+      if (!srcObj || !srcObj.fingerprint) return { status: 'none', peaks: null, durationMs: 0 };
+      var fp = srcObj.fingerprint;
+      if (waveformCache.has(fp)) return waveformCache.get(fp);
+      var file = getSourceFile(srcObj);
+      if (!file) return { status: 'none', peaks: null, durationMs: 0 };
+
+      var entry = { status: 'loading', peaks: null, durationMs: 0 };
+      waveformCache.set(fp, entry);
+
+      var AudioCtx = global.AudioContext || global.webkitAudioContext;
+      if (!AudioCtx || !file.arrayBuffer) {
+        entry.status = 'none';
+        return entry;
+      }
+
+      file.arrayBuffer().then(function (buf) {
+        var ctx = new AudioCtx();
+        return ctx.decodeAudioData(buf).then(function (audioBuf) {
+          try { ctx.close(); } catch (_) {}
+          var buckets = 1024;
+          var peaks = new Float32Array(buckets);
+          var len = audioBuf.length;
+          var chCount = audioBuf.numberOfChannels || 1;
+          var step = Math.max(1, Math.floor(len / buckets));
+          var channels = [];
+          for (var ch = 0; ch < chCount; ch++) channels.push(audioBuf.getChannelData(ch));
+
+          for (var b = 0; b < buckets; b++) {
+            var start = b * step;
+            var end = Math.min(len, start + step);
+            var maxVal = 0;
+            var stride = Math.max(1, Math.floor((end - start) / 32));
+            for (var i = start; i < end; i += stride) {
+              var sum = 0;
+              for (var c = 0; c < chCount; c++) sum += Math.abs(channels[c][i] || 0);
+              var avg = sum / chCount;
+              if (avg > maxVal) maxVal = avg;
+            }
+            peaks[b] = Math.min(1, maxVal);
+          }
+
+          entry.status = 'ready';
+          entry.peaks = peaks;
+          entry.durationMs = Math.round((audioBuf.duration || 0) * 1000);
+          renderTimeline(PM.getState());
+        }, function () {
+          try { ctx.close(); } catch (_) {}
+          entry.status = 'none';
+          renderTimeline(PM.getState());
+        });
+      }).catch(function () {
+        entry.status = 'none';
+      });
+
+      return entry;
+    }
+
+    function requestFilmstrip(srcObj) {
+      if (!srcObj || srcObj.kind !== 'video' || !srcObj.fingerprint) return { status: 'none', frames: [], durationMs: 0 };
+      var fp = srcObj.fingerprint;
+      if (filmstripCache.has(fp)) return filmstripCache.get(fp);
+      var file = getSourceFile(srcObj);
+      if (!file) return { status: 'none', frames: [], durationMs: 0 };
+
+      var entry = { status: 'loading', frames: [], durationMs: 0 };
+      filmstripCache.set(fp, entry);
+
+      var url = URL.createObjectURL(file);
+      var v = document.createElement('video');
+      v.muted = true;
+      v.preload = 'auto';
+      v.playsInline = true;
+      v.src = url;
+
+      var cleanup = function () {
+        try { v.removeAttribute('src'); v.load(); } catch (_) {}
+        try { URL.revokeObjectURL(url); } catch (_) {}
+      };
+
+      v.addEventListener('error', function () {
+        entry.status = 'none';
+        cleanup();
+        renderTimeline(PM.getState());
+      }, { once: true });
+
+      v.addEventListener('loadedmetadata', function () {
+        var dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 4;
+        entry.durationMs = Math.round(dur * 1000);
+        var samplePoints = [0.08, 0.28, 0.5, 0.72, 0.9];
+        var idx = 0;
+
+        function captureNext() {
+          if (idx >= samplePoints.length) {
+            entry.status = entry.frames.length > 0 ? 'ready' : 'none';
+            cleanup();
+            renderTimeline(PM.getState());
+            return;
+          }
+          v.currentTime = Math.min(Math.max(0.05, dur * samplePoints[idx]), Math.max(0.05, dur - 0.05));
+        }
+
+        v.addEventListener('seeked', function () {
+          try {
+            var thumb = document.createElement('canvas');
+            thumb.width = 96;
+            thumb.height = 54;
+            var tctx = thumb.getContext('2d');
+            tctx.drawImage(v, 0, 0, thumb.width, thumb.height);
+            entry.frames.push(thumb);
+          } catch (_) {}
+          idx += 1;
+          captureNext();
+        });
+
+        captureNext();
+      }, { once: true });
+
+      return entry;
+    }
+
+    function drawWaveformCanvas(canvas, wfEntry, clip, widthPx, heightPx, muted) {
+      var w = Math.max(1, Math.round(widthPx));
+      var hPx = Math.max(1, Math.round(heightPx));
+      canvas.width = w;
+      canvas.height = hPx;
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, hPx);
+
+      var mid = hPx / 2;
+      ctx.strokeStyle = muted ? 'rgba(139, 153, 171, 0.22)' : 'rgba(34, 184, 245, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, mid);
+      ctx.lineTo(w, mid);
+      ctx.stroke();
+
+      if (!wfEntry || wfEntry.status !== 'ready' || !wfEntry.peaks || !wfEntry.peaks.length) return;
+
+      var peaks = wfEntry.peaks;
+      var totalMs = wfEntry.durationMs || clip.durationMs || 4000;
+      var startRatio = Math.max(0, Math.min(1, (clip.inMs || 0) / totalMs));
+      var endRatio = Math.max(startRatio + 0.001, Math.min(1, ((clip.inMs || 0) + clip.durationMs) / totalMs));
+
+      var barStep = 3;
+      ctx.fillStyle = muted ? 'rgba(139, 153, 171, 0.45)' : 'rgba(34, 184, 245, 0.8)';
+      for (var x = 0; x < w; x += barStep) {
+        var t = startRatio + (x / w) * (endRatio - startRatio);
+        var pIdx = Math.min(peaks.length - 1, Math.max(0, Math.floor(t * peaks.length)));
+        var amp = peaks[pIdx];
+        var barH = Math.max(2, amp * (hPx - 4));
+        ctx.fillRect(x, mid - barH / 2, 2, barH);
+      }
+    }
+
+    function drawFilmstripCanvas(canvas, fsEntry, widthPx, heightPx) {
+      var w = Math.max(1, Math.round(widthPx));
+      var hPx = Math.max(1, Math.round(heightPx));
+      canvas.width = w;
+      canvas.height = hPx;
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, hPx);
+
+      if (!fsEntry || fsEntry.status !== 'ready' || !fsEntry.frames.length) return;
+      var tileW = Math.max(48, Math.round(hPx * (16 / 9)));
+      var count = Math.max(1, Math.ceil(w / tileW));
+      for (var i = 0; i < count; i++) {
+        var frame = fsEntry.frames[Math.min(fsEntry.frames.length - 1, Math.floor((i / count) * fsEntry.frames.length))];
+        ctx.drawImage(frame, i * tileW, 0, tileW, hPx);
+      }
+      var grad = ctx.createLinearGradient(0, 0, 0, hPx);
+      grad.addColorStop(0, 'rgba(7, 10, 15, 0.72)');
+      grad.addColorStop(0.55, 'rgba(7, 10, 15, 0.18)');
+      grad.addColorStop(1, 'rgba(7, 10, 15, 0.45)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, hPx);
     }
 
     function getPreviewDimensions() {
@@ -596,31 +782,83 @@
         var lane = h('div', { className: 'cxd-track-lane' }, [
           h('div', { className: 'cxd-playhead-line', style: 'left:' + ((ui.playheadMs / 1000) * ui.pxPerSec) + 'px;' })
         ]);
+        var trackHasAudio = trk.kind === 'audio';
+
         trk.clips.forEach(function (c) {
           var leftPx = (c.startMs / 1000) * ui.pxPerSec;
           var widthPx = Math.max(44, (c.durationMs / 1000) * ui.pxPerSec);
-          lane.appendChild(h('button', {
-            type: 'button',
-            className: 'cxd-clip',
-            'aria-selected': String(ui.selectedClipId === c.id),
-            style: 'left:' + leftPx + 'px; width:' + widthPx + 'px;',
-            onclick: function () {
-              ui.selectedTrackId = trk.id;
-              ui.selectedClipId = c.id;
-              renderTimeline(PM.getState());
-              renderInspector(PM.getState());
-            }
-          }, [
-            h('span', { text: c.name, style: 'overflow:hidden; text-overflow:ellipsis;' }),
-            h('span', { style: 'font-family:var(--cx-font-mono); font-size:10px; color:var(--cx-text-secondary);', text: (c.durationMs / 1000).toFixed(1) + 's' })
-          ]));
+          var srcObj = proj.sources.find(function (s) { return s.id === c.sourceId; });
+          var wf = requestWaveform(srcObj);
+
+          if (trk.kind === 'video') {
+            var fs = requestFilmstrip(srcObj);
+            var hasClipAudio = wf.status === 'ready' || wf.status === 'loading';
+            if (hasClipAudio) trackHasAudio = true;
+
+            var filmCanvas = h('canvas', { className: 'cxd-clip-filmstrip', 'aria-hidden': 'true' });
+            drawFilmstripCanvas(filmCanvas, fs, widthPx, 38);
+
+            var vWaveCanvas = h('canvas', { className: 'cxd-clip-waveform', 'aria-hidden': 'true' });
+            drawWaveformCanvas(vWaveCanvas, wf, c, widthPx, 24, Boolean(trk.muted));
+
+            lane.appendChild(h('button', {
+              type: 'button',
+              className: 'cxd-clip cxd-clip-video',
+              'aria-selected': String(ui.selectedClipId === c.id),
+              style: 'left:' + leftPx + 'px; width:' + widthPx + 'px;',
+              onclick: function () {
+                ui.selectedTrackId = trk.id;
+                ui.selectedClipId = c.id;
+                renderTimeline(PM.getState());
+                renderInspector(PM.getState());
+              }
+            }, [
+              h('div', { className: 'cxd-clip-video-band' }, [
+                filmCanvas,
+                h('div', { className: 'cxd-clip-header' }, [
+                  h('span', { className: 'cxd-clip-title', text: c.name }),
+                  h('span', { className: 'cxd-clip-meta', text: (hasClipAudio ? 'V+A · ' : 'VID · ') + (c.durationMs / 1000).toFixed(1) + 's' })
+                ])
+              ]),
+              h('div', { className: 'cxd-clip-audio-band' }, [
+                vWaveCanvas,
+                wf.status === 'none' ? h('span', { className: 'cxd-clip-no-audio', text: 'No audio' }) : null
+              ])
+            ]));
+          } else {
+            var aWaveCanvas = h('canvas', { className: 'cxd-clip-waveform', 'aria-hidden': 'true' });
+            drawWaveformCanvas(aWaveCanvas, wf, c, widthPx, 48, Boolean(trk.muted));
+
+            lane.appendChild(h('button', {
+              type: 'button',
+              className: 'cxd-clip cxd-clip-audio',
+              'aria-selected': String(ui.selectedClipId === c.id),
+              style: 'left:' + leftPx + 'px; width:' + widthPx + 'px;',
+              onclick: function () {
+                ui.selectedTrackId = trk.id;
+                ui.selectedClipId = c.id;
+                renderTimeline(PM.getState());
+                renderInspector(PM.getState());
+              }
+            }, [
+              aWaveCanvas,
+              h('div', { className: 'cxd-clip-header' }, [
+                h('span', { className: 'cxd-clip-title', text: c.name }),
+                h('span', { className: 'cxd-clip-meta', text: 'AUD · ' + (c.durationMs / 1000).toFixed(1) + 's' })
+              ])
+            ]));
+          }
         });
 
-        timelineBody.appendChild(h('div', { className: 'cxd-track' }, [
+        timelineBody.appendChild(h('div', { className: 'cxd-track', dataset: { kind: trk.kind } }, [
           h('div', { className: 'cxd-track-head' }, [
             h('div', { className: 'cxd-track-top' }, [
               h('span', { text: trk.name }),
-              h('span', { className: 'cx-badge', text: trk.kind === 'audio' ? 'AUD' : 'VID' })
+              h('span', {
+                className: 'cx-badge',
+                title: trk.kind === 'audio' ? 'Audio track' : (trackHasAudio ? 'Video + Audio track' : 'Video track'),
+                text: trk.kind === 'audio' ? 'AUD' : (trackHasAudio ? 'V+A' : 'VID')
+              })
             ]),
             flags
           ]),
